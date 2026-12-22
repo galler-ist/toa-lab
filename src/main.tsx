@@ -1,0 +1,137 @@
+import { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  FlaskConical,
+  ArrowUpRight,
+  ArrowLeft,
+  Gem,
+  Grid3X3,
+  ShieldCheck,
+  Info,
+  X,
+} from "lucide-react";
+import { tools, route } from "./features/tools";
+import { Demo } from "./features/bingo/Demo";
+import "./style.css";
+
+const icons = { upgrade: Gem, bingo: Grid3X3, gear: ShieldCheck };
+function Home() {
+  return (
+    <>
+      <section className="hero">
+        <small>TOWER LAB</small>
+        <h1>모험의 탑 연구소</h1>
+        <p>
+          쿠키런: 모험의 탑의 강화와 이벤트, 장비 선택을 돕는
+          <br /> 비공식 분석 도구 모음입니다.
+        </p>
+      </section>
+      <h2>분석 도구</h2>
+      <div className="cards">
+        {tools.map((tool) => {
+          const Icon = icons[tool.id];
+          return (
+            <a
+              className={"panel " + tool.id}
+              href={"#/" + tool.id}
+              key={tool.id}
+            >
+              <div className="row">
+                <span className="icon">
+                  <Icon size={32} />
+                </span>
+                <ArrowUpRight color="#77768c" />
+              </div>
+              <h3>{tool.name}</h3>
+              <p>{tool.description}</p>
+              <div>
+                <span className="badge">분석 준비 중</span>
+                {tool.id === "bingo" && (
+                  <span className="badge live">일반 데모 가능</span>
+                )}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function Detail({ tool }: { tool: (typeof tools)[number] }) {
+  return (
+    <>
+      <a className="back" href="#/">
+        <ArrowLeft size={18} />
+        홈으로
+      </a>
+      <div className="details">
+        <section className="panel">
+          <span className="badge">분석 준비 중</span>
+          <h1>{tool.name}</h1>
+          <p>{tool.description}</p>
+          <h3>입력 예정 항목</h3>
+          <p>{tool.input}</p>
+          <h3>제공 예정 결과</h3>
+          <p>{tool.output}</p>
+          <h3>데이터 필요</h3>
+          <p>{tool.needed}</p>
+          <p>출처 · 게임 버전 · 기준일 미확인</p>
+        </section>
+        {tool.id === "bingo" && <Demo />}
+      </div>
+    </>
+  );
+}
+
+function App() {
+  const [hash, setHash] = useState(location.hash);
+  const tool = route(hash);
+  useEffect(() => {
+    const navigate = () => {
+      setHash(location.hash);
+      document.querySelector("main")?.focus();
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => {
+    document.title = (tool?.name ?? "모험의 탑 연구소") + " · Tower Lab";
+  }, [tool]);
+  return (
+    <>
+      <header>
+        <nav className="row">
+          <a href="#/" className="brand">
+            <FlaskConical />
+            Tower Lab
+          </a>
+          <button onClick={() => document.querySelector("dialog")?.showModal()}>
+            <Info size={18} />
+            연구소 안내
+          </button>
+        </nav>
+      </header>
+      <dialog aria-labelledby="about">
+        <form method="dialog">
+          <button aria-label="닫기">
+            <X />
+          </button>
+        </form>
+        <h2 id="about">연구소 안내</h2>
+        <p>
+          Tower Lab은 게임사와 무관한 비공식 팬 제작 도구입니다. 로그인이나 게임
+          계정 연결이 필요 없습니다.
+        </p>
+        <p>
+          게임 데이터 출처와 버전, 기준일은 검증 후 공개합니다. 현재 일반 빙고
+          데모만 사용할 수 있습니다.
+        </p>
+      </dialog>
+      <main tabIndex={-1}>{tool ? <Detail tool={tool} /> : <Home />}</main>
+      <footer>게임사와 무관한 비공식 팬 제작 도구입니다.</footer>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
