@@ -9,7 +9,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "node scripts/openings.mjs",
+    "prebuild": "node scripts/openings.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
