@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { tools, route } from "./features/tools";
-import { Demo } from "./features/bingo/Demo";
+import { Advisor } from "./features/bingo/Advisor";
 import "./style.css";
 
 const icons = { upgrade: Gem, bingo: Grid3X3, gear: ShieldCheck };
@@ -45,9 +45,10 @@ function Home() {
               <h3>{tool.name}</h3>
               <p>{tool.description}</p>
               <div>
-                <span className="badge">분석 준비 중</span>
-                {tool.id === "bingo" && (
-                  <span className="badge live">일반 데모 가능</span>
+                {tool.id !== "bingo" ? (
+                  <span className="badge">분석 준비 중</span>
+                ) : (
+                  <span className="badge live">확률 계산 가능</span>
                 )}
               </div>
             </a>
@@ -65,21 +66,24 @@ function Detail({ tool }: { tool: (typeof tools)[number] }) {
         <ArrowLeft size={18} />
         홈으로
       </a>
-      <div className="details">
-        <section className="panel">
-          <span className="badge">분석 준비 중</span>
-          <h1>{tool.name}</h1>
-          <p>{tool.description}</p>
-          <h3>입력 예정 항목</h3>
-          <p>{tool.input}</p>
-          <h3>제공 예정 결과</h3>
-          <p>{tool.output}</p>
-          <h3>데이터 필요</h3>
-          <p>{tool.needed}</p>
-          <p>출처 · 게임 버전 · 기준일 미확인</p>
-        </section>
-        {tool.id === "bingo" && <Demo />}
-      </div>
+      {tool.id === "bingo" ? (
+        <Advisor />
+      ) : (
+        <div className="details">
+          <section className="panel">
+            <span className="badge">분석 준비 중</span>
+            <h1>{tool.name}</h1>
+            <p>{tool.description}</p>
+            <h3>입력 예정 항목</h3>
+            <p>{tool.input}</p>
+            <h3>제공 예정 결과</h3>
+            <p>{tool.output}</p>
+            <h3>데이터 필요</h3>
+            <p>{tool.needed}</p>
+            <p>출처 · 게임 버전 · 기준일 미확인</p>
+          </section>
+        </div>
+      )}
     </>
   );
 }
@@ -125,8 +129,8 @@ function App() {
           계정 연결이 필요 없습니다.
         </p>
         <p>
-          게임 데이터 출처와 버전, 기준일은 검증 후 공개합니다. 현재 일반 빙고
-          데모만 사용할 수 있습니다.
+          게임 데이터 출처와 버전, 기준일은 검증 후 공개합니다. 빙고 추천은
+          화면에 표시된 조건에 따른 계산입니다.
         </p>
       </dialog>
       <main tabIndex={-1}>{tool ? <Detail tool={tool} /> : <Home />}</main>

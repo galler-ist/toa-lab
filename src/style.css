@@ -209,7 +209,7 @@ dialog {
 dialog::backdrop {
   background: #17122c70;
 }
-form {
+dialog form {
   float: right;
 }
 @media (max-width: 1000px) {
@@ -265,4 +265,97 @@ form {
   .panel {
     padding: 22px;
   }
+}
+.move input {
+  border: 1px solid #ccc9dd;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  min-width: 0;
+  flex: 1;
+}
+.move button {
+  background: #6242cc;
+  color: white;
+  padding: 12px 18px;
+}
+.move label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.move [role="alert"] {
+  color: #982a37;
+}
+.advisor {
+  margin-top: 22px;
+  font-size: 15px;
+}
+.advisor .row {
+  margin: 12px 0;
+}
+.advisor .board button {
+  flex-direction: column;
+  gap: 0;
+  height: 58px;
+  font-size: 17px;
+}
+.advisor button:disabled {
+  cursor: default;
+}
+.advisor .board .mine {
+  background: #6242cc;
+  color: white;
+}
+.advisor .board .game {
+  background: #d1f6ea;
+  color: #005647;
+}
+.advisor small {
+  font: 12px system-ui;
+  color: inherit;
+  letter-spacing: 0;
+}
+.rules {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.pick {
+  background: #edebff;
+  padding: 16px;
+  border-radius: 14px;
+  color: #402896;
+  overflow-wrap: anywhere;
+}
+.pick strong {
+  font-size: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 14px;
+}
+caption {
+  margin: 18px 0 10px;
+}
+td,
+th {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+.optimal {
+  background: #e2faf1;
+  color: #005844;
+  font-weight: bold;
+}
+.advisor .panel {
+  min-width: 0;
+}
+.move input {
+  width: 0;
+}
+
+.advisor + .rules {
+  margin: 20px 0;
 }
