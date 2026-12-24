@@ -23,7 +23,7 @@ function Forecast({ history, turns }: { history: number[]; turns: number }) {
     worker.postMessage({
       history,
       turns,
-      base: new URL(".", document.baseURI).href,
+      base: new URL(import.meta.env.BASE_URL, document.baseURI).href,
     });
     return () => worker.terminate();
   }, [history, turns, retry]);
@@ -98,6 +98,35 @@ export function Advisor() {
         4빙고 이상을 우선하고, 확률이 같으면 3빙고 이상 달성 확률이 높은 칸을
         추천해요.
       </p>
+      <details className="method">
+        <summary>
+          추천은 어떻게 계산하나요?{" "}
+          <span>동적 계획법(DP) · 55,455개 상태 사전 계산</span>
+        </summary>
+        <h3>같은 판은 한 번만 계산해요</h3>
+        <p>
+          내가 13번을 고르고 게임이 1번을 뽑아도, 순서가 반대여도 남은 칸은
+          같아요. 각 칸의 선택 여부를 25개의 비트로 기록해 같은 판의 계산 결과를
+          재사용합니다.
+        </p>
+        <h3>마지막 추첨부터 거꾸로 계산해요</h3>
+        <p>
+          16칸이 채워진 판에서 목표 달성 여부를 판정합니다. 게임 차례에는 남은
+          칸별 결과를 같은 비중으로 평균 내고, 내 차례에는 4빙고 이상 확률이
+          가장 높은 선택을 남깁니다. 동률이면 3빙고 이상 확률을 비교합니다.
+        </p>
+        <h3>첫 세 번의 선택은 미리 계산해요</h3>
+        <p>
+          내가 고른 직후의 판은 1칸, 3칸, 5칸이 채워져요. 25칸에서 이만큼 고르는
+          조합을 모두 더하면 아래와 같습니다.
+        </p>
+        <strong>25 + 2,300 + 53,130 = 55,455개</strong>
+        <p>
+          이 결과는 사이트를 빌드할 때 저장해요. 네 번째 선택부터는 이미 6칸이
+          정해져 있으므로 현재 판에서 가능한 경우만 브라우저의 별도 작업
+          스레드(Web Worker)에서 계산합니다.
+        </p>
+      </details>
       <div className="details advisor">
         <section className="panel">
           <h2>
@@ -108,7 +137,9 @@ export function Advisor() {
             누르거나 번호를 입력하세요.
           </p>
           <div className="row">
-            <strong>완성 {lines}줄</strong>
+            <output className="score" aria-live="polite">
+              완성 <b>{lines}</b>줄
+            </output>
             <span>
               내 선택 {Math.ceil(history.length / 2)} / {turns}회
             </span>

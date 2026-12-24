@@ -2,11 +2,12 @@ import { test, expect } from "vitest";
 import { route, tools } from "./tools";
 import { countLines } from "./bingo/domain";
 
-test.each(tools)("$name 직접 링크", (tool) =>
-  expect(route("#/" + tool.id)).toBe(tool),
-);
-test.each(["", "#/", "#/unknown"])("홈 이동 %s", (hash) =>
-  expect(route(hash)).toBeUndefined(),
+test.each(tools)("$name 직접 링크", (tool) => {
+  for (const suffix of ["", "/", "/index.html"])
+    expect(route(tool.id + suffix)).toBe(tool);
+});
+test.each(["", "/", "unknown/", "bingo/extra"])("홈 이동 %s", (path) =>
+  expect(route(path)).toBeUndefined(),
 );
 test.each([
   { cells: [], total: 0 },

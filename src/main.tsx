@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import biscuit from "./biscuit.svg";
+import { Mail, CodeXml } from "lucide-react";
 import { createRoot } from "react-dom/client";
 import {
   FlaskConical,
@@ -19,11 +20,14 @@ function Home() {
   return (
     <>
       <section className="hero">
-        <small>TOWER LAB</small>
+        <div className="fan">
+          <img src={biscuit} width="38" height="38" alt="" />
+          쿠키런: 모험의 탑
+        </div>
         <h1>모험의 탑 연구소</h1>
         <p>
-          쿠키런: 모험의 탑의 강화와 이벤트, 장비 선택을 돕는
-          <br /> 비공식 분석 도구 모음입니다.
+          강화와 이벤트, 장비 선택을 돕는
+          <br /> 비공식 팬 제작 분석 도구입니다.
         </p>
       </section>
       <h2>분석 도구</h2>
@@ -33,7 +37,7 @@ function Home() {
           return (
             <a
               className={"panel " + tool.id}
-              href={"#/" + tool.id}
+              href={base + tool.id + "/"}
               key={tool.id}
             >
               <div className="row">
@@ -62,7 +66,7 @@ function Home() {
 function Detail({ tool }: { tool: (typeof tools)[number] }) {
   return (
     <>
-      <a className="back" href="#/">
+      <a className="back" href={base}>
         <ArrowLeft size={18} />
         홈으로
       </a>
@@ -88,26 +92,14 @@ function Detail({ tool }: { tool: (typeof tools)[number] }) {
   );
 }
 
+const base = import.meta.env.BASE_URL;
+const tool = route(location.pathname.slice(base.length));
 function App() {
-  const [hash, setHash] = useState(location.hash);
-  const tool = route(hash);
-  useEffect(() => {
-    const navigate = () => {
-      setHash(location.hash);
-      document.querySelector("main")?.focus();
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
-  }, []);
-  useEffect(() => {
-    document.title = (tool?.name ?? "모험의 탑 연구소") + " · Tower Lab";
-  }, [tool]);
   return (
     <>
       <header>
         <nav className="row">
-          <a href="#/" className="brand">
+          <a href={base} className="brand">
             <FlaskConical />
             Tower Lab
           </a>
@@ -134,8 +126,31 @@ function App() {
         </p>
       </dialog>
       <main tabIndex={-1}>{tool ? <Detail tool={tool} /> : <Home />}</main>
-      <footer>게임사와 무관한 비공식 팬 제작 도구입니다.</footer>
+      <footer>
+        <span>게임사와 무관한 비공식 팬 제작 도구입니다.</span>
+        <a href="https://github.com/galler-ist">
+          <CodeXml size={17} />
+          GitHub · galler-ist
+        </a>
+        <a href="mailto:swghj0609@gmail.com">
+          <Mail size={17} />
+          swghj0609@gmail.com
+        </a>
+      </footer>
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+function openPage() {
+  const legacy =
+    location.hash.startsWith("#/") && route(location.hash.slice(2));
+  if (legacy) {
+    location.replace(base + legacy.id + "/" + location.search);
+    return;
+  }
+  document.title = (tool?.name ?? "모험의 탑 연구소") + " · Tower Lab";
+  createRoot(document.getElementById("root")!).render(<App />);
+}
+openPage();
+window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#/")) location.reload();
+});

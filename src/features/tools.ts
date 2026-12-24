@@ -25,6 +25,11 @@ export const tools = [
       "쿠키 능력치와 스킬 계수, 장비·세트·아티팩트·시즈나이트 효과와 전투 공식",
   },
 ] as const;
-export function route(hash: string) {
-  return tools.find((tool) => hash === "#/" + tool.id);
+export function route(path: string) {
+  return tools.find(
+    (tool) =>
+      path === tool.id ||
+      path === tool.id + "/" ||
+      path === tool.id + "/index.html",
+  );
 }
