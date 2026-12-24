@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { tools, route } from "./features/tools";
+import { StoneAdvisor } from "./features/stone/StoneAdvisor";
 import { Advisor } from "./features/bingo/Advisor";
 import "./style.css";
 
@@ -26,7 +27,7 @@ function Home() {
         </div>
         <h1>모험의 탑 연구소</h1>
         <p>
-          강화와 이벤트, 장비 선택을 돕는
+          원석 가공과 이벤트, 장비 선택을 돕는
           <br /> 비공식 팬 제작 분석 도구입니다.
         </p>
       </section>
@@ -49,7 +50,7 @@ function Home() {
               <h3>{tool.name}</h3>
               <p>{tool.description}</p>
               <div>
-                {tool.id !== "bingo" ? (
+                {tool.id === "gear" ? (
                   <span className="badge">분석 준비 중</span>
                 ) : (
                   <span className="badge live">확률 계산 가능</span>
@@ -72,6 +73,8 @@ function Detail({ tool }: { tool: (typeof tools)[number] }) {
       </a>
       {tool.id === "bingo" ? (
         <Advisor />
+      ) : tool.id === "upgrade" ? (
+        <StoneAdvisor />
       ) : (
         <div className="details">
           <section className="panel">
@@ -121,8 +124,8 @@ function App() {
           계정 연결이 필요 없습니다.
         </p>
         <p>
-          게임 데이터 출처와 버전, 기준일은 검증 후 공개합니다. 빙고 추천은
-          화면에 표시된 조건에 따른 계산입니다.
+          게임 데이터 출처와 버전, 기준일은 검증 후 공개합니다. 빙고와
+          시즈나이트 추천은 화면에 표시된 조건에 따른 계산입니다.
         </p>
       </dialog>
       <main tabIndex={-1}>{tool ? <Detail tool={tool} /> : <Home />}</main>
