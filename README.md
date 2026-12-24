@@ -72,7 +72,7 @@ PR과 master 푸시에서 CI가 설치부터 빌드까지 실행합니다.
 - Vite의 기본 경로는 /toa-lab/입니다. 빌드 후 scripts/pages.mjs가 도구별 디렉터리에 index.html을 생성해 직접 접속과 새로고침을 지원합니다. 이전 해시 링크도 새 주소로 연결됩니다.
 - src/features/tools.ts에 도구별 안내와 경로를 모았습니다. 실제 게임 데이터는 검증 후 출처·버전·기준일과 함께 별도 모듈로 추가합니다.
 - src/features/bingo에서 Advisor.tsx와 MoveInput.tsx가 화면과 입력을 담당하고 domain.ts와 solver.ts가 계산을 담당합니다.
-- 홈 배너는 이 프로젝트용으로 생성한 일러스트(src/adventure.webp)를 사용합니다. 아이콘은 Lucide를 사용합니다.
+- src/style.css와 직접 제작한 src/sky.svg, public/icon.svg를 사용합니다. 아이콘은 Lucide를 사용합니다.
 - .github/workflows에서 PR 검증과 master 배포를 관리합니다.
 
 ## GitHub Pages 배포

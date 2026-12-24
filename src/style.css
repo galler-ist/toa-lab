@@ -74,14 +74,8 @@ main:focus {
   margin: 36px 0 40px;
   padding: 46px;
   background:
-    linear-gradient(90deg, #fff3d9 39%, transparent 58%),
-    url("./adventure.webp") right center / 62% auto no-repeat,
-    #fff3d9;
-  min-height: 310px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  color: #422039;
+    url("./sky.svg") right center/auto 100% no-repeat,
+    linear-gradient(110deg, #eeeaff 25%, #dcd7ff 56%, #acbaff);
   border-radius: 26px;
 }
 small {
@@ -220,7 +214,12 @@ dialog form {
 }
 @media (max-width: 1000px) {
   .hero {
-    min-height: 245px;
+    background-size:
+      50% auto,
+      cover;
+    background-position:
+      right bottom,
+      center;
     padding: 32px;
   }
   .hero h1 {
@@ -241,17 +240,11 @@ dialog form {
   }
   .hero {
     margin: 20px 0 26px;
-    padding: 22px 22px 0;
-    background: #fff3d9;
-  }
-  .hero::after {
-    content: "";
-    margin: 0 -22px;
-    aspect-ratio: 1.7;
-    border-radius: 0 0 26px 26px;
-    background:
-      linear-gradient(#fff3d9, transparent 19%),
-      url("./adventure.webp") center/cover;
+    padding: 24px 22px 150px;
+    background-size:
+      300px auto,
+      cover;
+    background-image: url("./sky.svg"), linear-gradient(#eeeaff, #c8caff);
   }
   .hero p {
     font-size: 15px;
@@ -378,7 +371,7 @@ footer a,
   font-size: 20px;
   font-weight: 850;
   letter-spacing: -0.05em;
-  color: #8d361a;
+  color: #5630ac;
 }
 footer {
   flex-wrap: wrap;
