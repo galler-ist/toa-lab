@@ -31,7 +31,7 @@ export function advance(s: State, { method, value }: Move): State {
 
 // With 4, 6 or 5 equally likely outcomes, every turn can be
 // represented by 60 equally weighted branches. Integer scores preserve ties.
-export function forecast(start: State) {
+export function analyze(start: State) {
   const cache = new Map<string, number>();
   function best(s: State): number {
     if (s.position >= 16) return 0;
@@ -59,9 +59,25 @@ export function forecast(start: State) {
     .filter((m) => available(start, m))
     .map((method) => ({ method, score: evaluate(start, method) }));
   const max = Math.max(0, ...scores.map((x) => x.score));
-  return scores.map(({ method, score }) => ({
+  const options = scores.map(({ method, score }) => ({
     method,
     chance: score / 60 ** start.left,
     best: score > 0 && score === max,
   }));
+
+  const branches = options.map(({ method }) =>
+    methods[method].values.map((value) => {
+      const next = advance(start, { method, value });
+      return {
+        value,
+        position: next.position,
+        chance: best(next) / 60 ** next.left,
+      };
+    }),
+  );
+  return { options, branches, states: cache.size };
+}
+
+export function forecast(start: State) {
+  return analyze(start).options;
 }

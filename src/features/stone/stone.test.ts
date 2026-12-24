@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { grade } from "./rules";
-import { advance, initial, forecast, finished } from "./solver";
+import { analyze, advance, initial, forecast, finished } from "./solver";
 test("두 원석의 완성 구간과 초과 실패", () => {
   for (let n = 1; n <= 21; n++) {
     expect(grade("high", n)).toBe(
@@ -138,3 +138,22 @@ test("초기 추천 확률", () => {
     );
   }
 });
+
+test.each(["high", "premium"] as const)(
+  "%s 결과별 확률 평균과 추천 확률 일치",
+  (ore) => {
+    for (const state of [
+      initial(ore),
+      { ...initial(ore), position: 14, left: 1, cut: 0 },
+    ]) {
+      const { options, branches } = analyze(state);
+      options.forEach(({ chance }, i) => {
+        expect(
+          branches[i].reduce((sum, b) => sum + b.chance, 0) /
+            branches[i].length,
+        ).toBeCloseTo(chance, 12);
+      });
+    }
+    expect(analyze({ ...initial(ore), left: 0 }).branches).toEqual([]);
+  },
+);
