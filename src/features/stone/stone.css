@@ -131,3 +131,38 @@
     padding: 0;
   }
 }
+.formula,
+.breakdown {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.formula {
+  font-weight: 650;
+  line-height: 1.8;
+}
+.breakdown h3 {
+  margin-top: 0;
+}
+.inspect {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 14px 0;
+}
+.inspect button {
+  background: #eeeef9;
+}
+.inspect [aria-pressed="true"] {
+  background: #5637bd;
+  color: white;
+}
+.breakdown table {
+  max-width: 600px;
+  color: #21213e;
+}
+.breakdown td,
+.breakdown th {
+  text-align: center;
+}

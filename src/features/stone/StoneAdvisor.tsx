@@ -1,17 +1,11 @@
 import { useState } from "react";
 import { ores, methods, keys, grade, type Ore } from "./rules";
-import { advance, initial, forecast, finished, type Move } from "./solver";
+import { advance, initial, analyze, finished, type Move } from "./solver";
 import "./stone.css";
 
-function delta(n: number) {
-  return n > 0 ? "+" + n : String(n);
-}
-function percent(p: number) {
-  if (p === 0 || p === 1) return p * 100 + "%";
-  if (p < 0.0001) return "<0.01%";
-  if (p > 0.9999) return ">99.99%";
-  return (100 * p).toFixed(2) + "%";
-}
+import { Explanation } from "./Explanation";
+import { delta, percent } from "./format";
+
 export function StoneAdvisor() {
   const [ore, setOre] = useState<Ore>("high");
   const [records, setRecords] = useState<Record<Ore, Move[]>>({
@@ -23,7 +17,8 @@ export function StoneAdvisor() {
   const state = history.reduce(advance, initial(ore));
   const { position, left } = state;
   const end = finished(state);
-  const options = forecast(state);
+  const analysis = analyze(state);
+  const { options } = analysis;
   const best = options.filter((x) => x.best);
   const goal = ores[ore].targets;
   return (
@@ -171,7 +166,11 @@ export function StoneAdvisor() {
         </section>
       </div>
       <details className="method">
-        <summary>가공 규칙과 계산 원리</summary>
+        <summary>
+          추천 확률은 어떻게 구하나요?{" "}
+          <span>동적 계획법(DP) · 현재 판의 계산 과정</span>
+        </summary>
+        <Explanation state={state} analysis={analysis} />
         <h3>가공별 결과와 확률</h3>
         <p>
           0칸에서 시작하며 음수가 되면 0칸으로 돌아옵니다. 매회 독립적으로 세게
@@ -182,13 +181,6 @@ export function StoneAdvisor() {
         <p>
           상급은 1~9칸과 13~14칸이 레어, 10~12칸이 에픽, 15칸이 슈퍼에픽입니다.
           최상급은 13·15칸이 슈퍼에픽, 1~12칸과 14칸이 에픽입니다.
-        </p>
-        <h3>동적 계획법(DP)</h3>
-        <p>
-          현재 칸과 남은 가공·세공·안정제 횟수를 기준으로 다음 결과를 모두
-          계산합니다. 각 결과에서 가장 높은 최종 성공 확률을 구하고, 발생 확률에
-          따라 가중 평균을 냅니다. 같은 판정 조건의 결과는 재사용합니다. 동률은
-          반올림 전에 비교해 모두 추천합니다.
         </p>
       </details>
       <p className="rules">
